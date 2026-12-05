@@ -1,0 +1,13 @@
+/* Preserve menu composition; keep the gift below the balance and above the hero. */
+.menu84 .menu84-top .row{align-items:flex-start}
+.home-coin-stack{display:flex;flex-direction:column;align-items:stretch;gap:5px;position:relative}
+button.free-coins-button{background:linear-gradient(#fff3bd,#f7d478 48%,#e2aa46);color:#633b32;border:2px solid #bb853e;border-radius:999px;box-shadow:0 2px 0 #a97338,inset 0 1px 0 #fff7d5;font-weight:800;white-space:nowrap;min-height:44px;padding:3px 12px;font-size:clamp(12px,2vh,19px)}
+.home-coin-stack .free-coins-button{width:100%;min-width:92px}
+.shop .topbar .free-coins-button{min-height:40px}
+.free-coins-content{display:grid;justify-items:center;gap:12px;text-align:center;padding:8px}
+.free-coins-content .coin{font-size:1.5em}
+.gift-received{animation:gift-received .55s ease-out}
+@keyframes gift-received{0%,100%{scale:1}45%{scale:1.13;filter:brightness(1.12)}}
+.reduced .gift-received{animation:none}
+@media(prefers-reduced-motion:reduce){.gift-received{animation:none}}
+@media(max-height:420px){.home-coin-stack{gap:3px}.home-coin-stack .free-coins-button{min-height:44px;padding:2px 8px}.shop .topbar .free-coins-button{min-height:44px;padding:2px 8px;font-size:11px}}

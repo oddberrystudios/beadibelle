@@ -1,0 +1,15 @@
+/* Micro-interactions: transform/opacity only, no layout changes. */
+button:not(:disabled){transition:filter .10s,transform .10s,box-shadow .12s}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.035)}}
+.tile:not(:disabled):active canvas{transform:translateY(-3px) scale(1.045)}
+.tile canvas{transition:transform .12s ease-out}
+.tile.quantity-met .order-quantity{color:#537b50;transition:color .18s}
+.ready-finish{box-shadow:0 0 0 2px #e6c471,0 3px 9px #a7844d44}
+@keyframes bb-reveal{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes bb-customer{0%{transform:translateY(2px) scale(.98)}45%{transform:translateY(-3px) scale(1.025)}100%{transform:none}}
+@keyframes bb-unlock{from{opacity:0;transform:translateY(5px) scale(.95)}to{opacity:1;transform:none}}
+.result-display,.free-reveal .reveal-art{animation:bb-reveal .38s cubic-bezier(.2,.7,.3,1) both}
+.result-copy .customer-portrait{animation:bb-customer .55s ease-out both}
+.modal .flow-choice,.modal .pack-card{animation:bb-unlock .18s ease-out both}
+.reduced *, .reduced *:before,.reduced *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

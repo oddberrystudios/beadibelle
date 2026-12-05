@@ -1,0 +1,30 @@
+/* Compact stage-specific guidance; controls remain accessible without overlays. */
+.mat-canvas{touch-action:none}
+.craft .mat-status{pointer-events:none}
+.craft .mat-footer .strand-active{background:#f8e7ad;color:#79426e}
+.closure-hint{font-size:clamp(10px,1.8vh,14px);text-align:center;color:#804164;font-weight:700;margin:0}
+.flow-closure canvas{touch-action:none;cursor:grab}
+.flow-closure canvas:active{cursor:grabbing}
+/* Brief instructions below the work surface do not cover jewellery. */
+.craft .mat-footer>.center{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1em;font-size:clamp(9px,1.4vh,12px);line-height:1.15}
+@media(max-height:360px){.craft .mat-footer>.center{font-size:9px}}
+/* v6: one mixed order tray; quantities and names are always visible. */
+.required-tray .order-tray-title{margin:0;text-align:center;font-size:clamp(11px,2.2vh,19px);color:#803a69;flex:none}
+.required-tray .tile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;overflow:hidden;position:relative;min-height:0}
+.required-tray .tile canvas{flex:1;min-height:0;max-height:65%;object-fit:contain;width:100%}
+.required-tray .tile-label{display:block!important;flex:none;width:100%;font-size:clamp(9px,1.65vh,14px);line-height:1.12;white-space:normal;overflow-wrap:anywhere;color:#6e345c;text-align:center}
+.required-tray .order-quantity{flex:none;font-size:clamp(11px,2vh,17px);font-weight:850;color:#945a31;line-height:1.12}
+.required-tray .quantity-met{border-color:#78a76d;background:linear-gradient(#fff8e8,#dcebd1)}.required-tray .quantity-met .order-quantity{color:#376739}.required-tray .quantity-over{border-color:#c45c60}.required-tray .quantity-over .order-quantity{color:#a12b3d}
+.required-tray .tray-page:has(button:disabled + small + button:disabled){display:none}
+.craft:not(.free-mode) .order-side .requirements{display:flex!important;flex-direction:column;min-height:0;overflow:auto}.craft:not(.free-mode) .req-summary{display:none!important}
+.craft:not(.free-mode) .order-side .requirement{font-size:clamp(9px,1.5vh,13px)}
+.craft:not(.free-mode) .order-side .side-art{flex:1;min-height:45px}.craft:not(.free-mode) .mat-status{pointer-events:none}
+@media(max-height:390px){.required-tray .tile canvas{max-height:55%}.required-tray .tile-label{font-size:9px}.required-tray .order-quantity{font-size:10px}.required-tray .tray-grid{gap:3px;padding:3px}.craft:not(.free-mode) .order-side .request-title{display:none}.craft:not(.free-mode) .order-side .reward-line{display:none}}
+.next-piece{font-weight:800;color:#85416e;line-height:1.18;font-size:clamp(10px,1.7vh,15px);text-align:center;background:#fff4d5;border:1px solid #dab16a;border-radius:8px;padding:4px;flex:none}.sequence-row{display:flex;flex-wrap:wrap;gap:4px}.sequence-piece{width:34px;height:43px;background:#f7e6dd;border:1px solid #d8b9ab;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center}.sequence-piece canvas{width:28px;height:28px;object-fit:contain}.sequence-piece.matched{background:#dcefd1;border-color:#7ca96f}.reference-sequence{display:flex;flex-direction:column;gap:5px}.reference-sequence small{font-size:10px}.reference-details .display-art{max-height:27vh}
+@media(max-height:390px){.next-piece{padding:2px;font-size:9px}.craft:not(.free-mode) .order-side .muted{font-size:9px}.craft:not(.free-mode) .order-side .requirements{flex:none}.reference-details .display-art{height:22vh!important}}
+.required-tray .tray-grid{align-content:center;align-items:center}.required-tray .tile{height:100%;max-height:clamp(85px,23vh,164px)}.required-tray .tile canvas{max-height:58%;width:100%}.required-tray .tile-label{font-weight:700}
+@media(max-height:390px){.required-tray .tile{max-height:82px}.required-tray .tile canvas{max-height:52%}}
+/* Keep the reference canvas inside its button at compact heights. */
+.craft:not(.free-mode) .order-side .side-art{position:relative;display:block;overflow:hidden;flex:none;width:100%;min-height:40px}
+.craft:not(.free-mode) .order-side .side-art canvas{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;margin:0}
+@media(max-height:390px){.craft:not(.free-mode) .order-side .side-art{height:17vh;max-height:17vh}.craft:not(.free-mode) .order-side .requirements{overflow:hidden}.craft:not(.free-mode) .order-side .requirement{flex-shrink:0}}

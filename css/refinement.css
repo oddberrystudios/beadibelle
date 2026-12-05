@@ -1,0 +1,18 @@
+/* v7: compact readable labels, visual foundation and state feedback */
+[hidden]{display:none!important}
+.free-mode .tile{min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.free-mode .tile-label{display:block!important;white-space:normal;overflow-wrap:anywhere;line-height:1.08;font-size:clamp(9px,1.5vh,12px);flex:none;max-height:2.2em;text-align:center;color:#67354f}
+.free-mode .tile canvas{max-height:60%;min-height:0;flex:1;object-fit:contain;width:100%}
+.flow-chain{display:inline-block;position:relative;width:48px;height:24px;border:4px solid var(--thread,#d4ae66);border-radius:50%;box-shadow:inset 0 0 2px #805b30,0 2px 2px #91633644;transform:rotate(-20deg);flex:none}
+.flow-chain:after{content:'';position:absolute;inset:2px -20px 2px 17px;border:3px solid var(--thread,#d4ae66);border-radius:50%;transform:rotate(30deg)}
+.flow-step{display:flex;align-items:center;justify-content:center;gap:10px}.flow-step button{min-height:25px}
+.ribbon-dot.selected{outline:3px solid #88436e;outline-offset:2px}.accessory-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:3px}.accessory-preview small{font-size:clamp(8px,1.4vh,12px);text-align:center}.accessory-preview .flow-spool{max-height:40px}.accessory-preview svg{max-height:42px}.album-space{font-size:clamp(9px,1.5vh,12px);white-space:nowrap}
+.save-unavailable #app:after{content:'Saving unavailable';position:fixed;bottom:2px;left:3px;font-size:10px;color:#fff;background:#93415d;padding:2px 5px;border-radius:4px;pointer-events:none;z-index:20}
+.swatch:disabled{opacity:.3;cursor:default}
+@media(max-height:390px){.free-mode .tile-label{font-size:9px}.free-mode .tile canvas{max-height:52%}.flow-step{gap:4px;font-size:10px}.flow-step button{font-size:10px;min-height:23px}.craft .mat-tools .smallbtn{padding:2px 5px;font-size:10px}}
+
+@media(max-height:540px){.flow-chain{transform:rotate(-20deg) scale(.55);width:40px;height:22px}.accessory-preview .closure-icon{max-height:25px}.accessory-preview small{font-size:9px}}
+.collection-card small,.collection-detail h2,.order-card h2{overflow-wrap:anywhere;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}.collection-card small{white-space:nowrap}
+
+.free-mode .tile canvas{max-height:calc(100% - 19px);height:auto;flex:1 1 auto}.required-tray .tile canvas{max-height:calc(100% - 34px);height:auto;flex:1 1 auto}.required-tray .tile .order-quantity{margin:0}.required-tray .tile-label{max-height:2.3em;overflow:hidden}
+@media(max-height:390px){.free-mode .tile canvas{max-height:calc(100% - 18px)}.required-tray .tile canvas{max-height:calc(100% - 30px)}}

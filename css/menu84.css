@@ -1,0 +1,47 @@
+/* Scoped to the home screen only. Art remains in independent, transparent WebP files. */
+.screen.home.menu84{padding:0;gap:0;display:block;background-image:url('../assets/boutique.webp');background-position:center;background-size:cover;container-type:size}
+.menu84-stage{position:absolute;inset:0;isolation:isolate}
+.menu84 .menu84-top{position:absolute;z-index:5;inset:clamp(8px,2.3vh,24px) clamp(9px,1.5vw,26px) auto;height:auto;min-height:0;margin:0;pointer-events:none}
+.menu84 .menu84-top .row{pointer-events:auto;gap:clamp(5px,.8vw,12px)}
+.menu84 .menu84-top button.icon{width:clamp(34px,6.3vh,68px);height:clamp(34px,6.3vh,68px);min-width:clamp(34px,6.3vh,68px);font-size:clamp(20px,3.5vh,35px)}
+.menu84 .menu84-top .coin{font-size:clamp(12px,2.7vh,28px)}
+.menu84-logo{position:absolute;left:9%;top:3.7%;width:40%;height:30%;display:grid;place-items:center;z-index:2;filter:drop-shadow(0 4px 3px #71355c33);pointer-events:none}
+.menu84-title{width:100%;height:100%;object-fit:contain;display:none;animation:menu84-logo-in .45s ease-out both}
+.menu84-title-fallback{font:900 italic clamp(20px,5vw,64px)/1.02 Georgia,serif;color:#77236f;text-shadow:0 2px #fff0c8;text-align:center}
+.menu84-logo.art-ready .menu84-title{display:block}.menu84-logo.art-ready .menu84-title-fallback{display:none}
+.menu84-button{position:relative;display:grid;place-items:center;min-height:0;min-width:0;padding:0;border:none;background:transparent;box-shadow:none;border-radius:20px;white-space:normal;isolation:isolate;touch-action:manipulation;outline-offset:1px}
+.menu84-button-image{width:100%;height:100%;object-fit:contain;display:none;pointer-events:none;filter:drop-shadow(0 4px 3px #793b603b);transform-origin:center;transition:transform .12s ease,filter .12s ease}
+.menu84-button.art-ready .menu84-button-image{display:block}.menu84-button.art-ready .menu84-fallback{display:none}
+.menu84-fallback{display:grid;place-items:center;padding:12px;border:2px solid #f5d699;border-radius:24px;background:linear-gradient(#f98dc2,#cf3884);color:#fff;font-weight:900;text-shadow:0 1px #8d276e;min-width:90%;min-height:50%;text-align:center}
+.menu84-play{position:absolute;left:14%;top:33.7%;width:29%;height:35%;z-index:3}
+.menu84-play .menu84-button-image{animation:menu84-breathe 5.8s ease-in-out infinite}
+.menu84-resume{position:absolute;bottom:-2%;left:50%;transform:translateX(-50%);max-width:100%;white-space:nowrap;padding:.15em .65em;background:#fff1d9;color:#752265;border:1px solid #e2b15a;border-radius:999px;font-size:clamp(10px,1.8vh,18px);box-shadow:0 2px 5px #86345344;z-index:1}
+.menu84-links{position:absolute;left:3%;width:50%;top:71.5%;height:23%;display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:stretch;gap:2.2%;z-index:4}
+.menu84-links .menu84-button{height:100%;width:100%}
+.menu84-hero{position:absolute;right:3.8%;top:23.5%;width:47%;height:66%;pointer-events:none;display:grid;place-items:center;z-index:1;animation:menu84-hero-in .55s ease-out both}
+.menu84-hero-image{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 8px #6b30423d);animation:menu84-hero-float 7s ease-in-out infinite}
+.menu84-hero.fallback{border-radius:50%;background:radial-gradient(ellipse,#f5a6d3,#c54b91);border:3px solid #d1a24c}.menu84-hero canvas{width:100%;height:100%;object-fit:contain}
+.menu84-glint{position:absolute;width:clamp(8px,2vh,20px);aspect-ratio:1;background:#fff8e1;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);opacity:0;animation:menu84-shine 6s ease-in-out infinite;pointer-events:none}
+.menu84-glint.one{top:27%;left:31%}.menu84-glint.two{top:49%;left:69%;animation-delay:2.8s}
+@media(hover:hover){.menu84-button:not(:disabled):hover{filter:none}.menu84-button:hover .menu84-button-image{filter:drop-shadow(0 5px 5px #793b6050) brightness(1.07);transform:translateY(-2px)}}
+.menu84-button:active:not(:disabled){transform:scale(.95)}.menu84-button:focus-visible{outline:3px solid #fff1bc;box-shadow:0 0 0 2px #a33a91;outline-offset:2px}
+@keyframes menu84-breathe{0%,75%,100%{scale:1}83%{scale:1.025}91%{scale:1.01}}
+@keyframes menu84-logo-in{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes menu84-hero-in{from{opacity:.3;transform:translateX(8px)}to{opacity:1;transform:none}}
+@keyframes menu84-hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes menu84-shine{0%,72%,100%{opacity:0;scale:.25}78%{opacity:.82;scale:1}85%{opacity:0;scale:.4}}
+/* Less-wide tablets: preserve relative composition, not a stretched image. */
+@media(max-aspect-ratio:3/2) and (orientation:landscape){.menu84-logo{left:7%;width:44%;top:9%;height:27%}.menu84-play{left:12%;width:34%;top:37%;height:32%}.menu84-links{left:3%;width:53%;top:73%;height:20%}.menu84-hero{right:2%;width:44%;top:24%;height:58%}.menu84-glint{display:none}}
+@media(max-height:420px) and (orientation:landscape){.menu84 .menu84-top button.icon{width:clamp(34px,9.5vh,44px);height:clamp(34px,9.5vh,44px);min-width:clamp(34px,9.5vh,44px)}.menu84-logo{top:4%;height:29%}.menu84-play{top:34%;height:35%}.menu84-links{top:72%;height:24%}.menu84-resume{bottom:-2%}.menu84-hero-image{filter:drop-shadow(0 4px 4px #6b304233)}}
+.reduced .menu84 *, .reduced .menu84 *::before,.reduced .menu84 *::after{animation:none!important;transition:none!important}.reduced .menu84-glint{display:none}
+@media(prefers-reduced-motion:reduce){.menu84-glint{display:none}}
+/* Keep artwork inside the assigned touch rectangles, including very small screens. */
+.menu84-button-image,.menu84-title,.menu84-hero-image{position:absolute;inset:0;max-width:100%;max-height:100%}
+.menu84-logo{left:9%;width:40%;top:3%;height:30%}
+.menu84-play{left:14%;width:29%;top:32.5%;height:36.5%}
+@media(max-aspect-ratio:3/2) and (orientation:landscape){.menu84-logo{left:7%;width:44%;top:9%;height:27%}.menu84-play{left:12%;width:34%;top:37%;height:32%}}
+@media(max-height:420px) and (orientation:landscape){.menu84-logo{top:4%;height:29%}.menu84-play{top:34%;height:35%}}
+/* Comfortable hit areas on compact landscape, without moving the approved menu. */
+.menu84 .menu84-top button.icon{min-width:44px;min-height:44px;position:relative}
+.menu84 .menu84-top .coin{white-space:nowrap}
+.save-conflict #app:after{content:'Another tab saved progress — reload before saving';max-width:90vw}
