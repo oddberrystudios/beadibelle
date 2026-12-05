@@ -8,18 +8,74 @@
 .modal>.footbar button{white-space:normal;max-width:100%;}
 .modal .modal-content{overscroll-behavior:contain;}
 #toast{bottom:max(12px,env(safe-area-inset-bottom));overflow-wrap:anywhere;}
-#rotate,#small-viewport{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#small-viewport{display:none;position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at top,#f8dce8,#ffefe1);text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:10px;}
-#small-viewport p{max-width:34em;margin:0;}
-#small-viewport h1{font-size:clamp(16px,5vw,24px);margin:0;}
-/* Do not crush the editor into a viewport too small for its essential controls. */
-@media (orientation:landscape) and (max-width:567px), (orientation:landscape) and (max-height:319px){
- #small-viewport{display:flex;}#app,#modal-root,#toast,#drag-ghost{visibility:hidden;}
-}
+#rotate{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 /* Keep narrow landscape labels from forcing their parent tracks wider. */
 @media (orientation:landscape){
  .screen:not(.home) .topbar .left{min-width:0;flex:1 1 auto;}
  .screen:not(.home) .topbar h2{min-width:0;overflow:hidden;text-overflow:ellipsis;}
  .screen:not(.home) .topbar .right{flex:none;}
  .tray-side,.order-side,.shop-detail,.collection-detail,.pack-options{min-width:0;min-height:0;}
+}
+/* Short landscape browser windows: fit controls to available space. */
+@media (orientation:landscape) and (max-height:319px){
+ :root{--pad:4px;--gap:4px;--control:32px;--font:clamp(10px,1.5vw,13px)}
+ .screen{padding:4px;gap:4px}
+ .screen:not(.home) .topbar{height:34px;min-height:34px;padding:0 4px;gap:3px}
+ .screen:not(.home) .topbar .icon{min-height:32px;min-width:32px;height:32px;padding:0 3px}
+ .screen:not(.home) .topbar h2{font-size:clamp(13px,2.3vw,17px)}
+ .screen:not(.home) .topbar .left,.screen:not(.home) .topbar .right{gap:3px}
+ .screen .topbar .coin{padding:2px 5px;font-size:12px;min-height:0}
+ .shop .topbar .free-coins-button,.craft .new-bracelet{min-height:32px;font-size:10px;padding:2px 5px}
+ .craft .mat,.craft .tray-side,.craft .order-side{padding:3px;gap:2px}
+ .craft .mat-tools{gap:2px;padding:1px 2px;margin:0}
+ .craft .mat-tools .row{gap:2px}
+ .craft .mat-tools button,.craft .mat-tools .icon{min-width:28px;min-height:28px;padding:1px 3px;font-size:10px}
+ .craft .mat-tools .icon{font-size:17px}
+ .craft .mat-footer{gap:2px;padding:0}
+ .craft .mat-footer>.center{font-size:10px;padding:1px 4px;line-height:1.15}
+ .craft .craft-bottom{min-height:32px;padding:0;gap:3px}
+ .craft .craft-bottom button,.craft .craft-bottom .primary{min-height:32px;padding:2px 7px;font-size:12px}
+ .craft .tray-tabs .tab,.craft .tray-quick>button.compact-colours,.craft .tray-quick>button[aria-label="More material filters"]{min-height:25px;padding:1px 3px;font-size:10px}
+ .craft .tray-page button{min-height:25px;min-width:30px;padding:0 4px}
+ .craft .tray-grid{min-height:0;gap:2px;padding:2px;grid-auto-rows:minmax(0,1fr)}
+ .craft .tile-label,.craft .required-tray .tile .order-quantity{font-size:10px;line-height:1.05}
+ .craft .required-tray .supply-rack{height:100%;max-height:100%}
+ .craft .order-side .order-hint{min-height:30px;font-size:11px;padding:2px}
+ .craft:not(.free-mode) .order-side .side-art{height:22vh;min-height:35px;max-height:22vh}
+ .orders .order-card{padding:4px;gap:2px}
+ .orders .order-card .primary,.orders .footbar button{min-height:32px;font-size:11px;padding:2px 5px}
+ .order-card .customer-portrait{width:30px;height:30px}
+ .order-card h2{font-size:13px}.order-card .desc{display:none}
+ .shop .shop-nav button{min-height:26px;padding:2px 4px;font-size:10px}
+ .shop .shop-nav,.shop-detail,.collection-detail,.pack .pack-options,.result-copy{padding:4px;gap:3px}
+ .shop-grid,.collection-grid{gap:3px;grid-auto-rows:minmax(54px,1fr)}
+ .shop-card .mini-art{height:28px}.shop-card{gap:1px;padding:3px}
+ .shop .footbar button,.collection .footbar button,.pack .footbar button,.result-copy .buttons button,.flow-screen .footbar button{min-height:30px;padding:2px 5px;font-size:11px}
+ .pack .ribbon-dot{width:27px;height:27px;min-height:27px;flex-basis:27px}
+ .pack .pack-page button{min-height:26px;min-width:30px}
+ #modal-root{padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+ #modal-root .modal{padding:6px;gap:4px;max-height:100%;border-radius:12px}
+ .modal h2{font-size:15px}.modal .footbar button{min-height:29px;padding:3px 6px;font-size:11px}
+ .modal .modal-content{overflow:auto}
+ .colour-picker-modal .flow-choice{min-height:35px;padding:2px 4px}
+ .colour-picker-modal .big-swatch{width:20px;height:20px;flex-basis:20px}
+ .material-library-modal .library-card{min-height:48px;padding:2px}
+ .material-library-modal .library-card canvas{height:26px}
+ .material-library-modal .library-tabs button,.material-library-modal .library-nav button,.settings-tabs button{min-height:28px;padding:2px 4px;font-size:10px}
+ .settings-modal .setting{min-height:35px;padding:2px 4px}
+ .menu84 .menu84-top button.icon{min-height:34px;min-width:34px;width:34px;height:34px}
+ .home-coin-stack .free-coins-button{min-height:32px;font-size:11px}
+}
+@media (orientation:landscape) and (max-height:299px){
+ .craft.free-mode .tray-grid{align-content:stretch;flex:1 1 0;min-height:0;max-height:none}
+ .craft.free-mode .tile{grid-template-columns:minmax(22px,42%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;height:100%;padding:2px}
+ .craft.free-mode .tile canvas{width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain}
+ .craft.free-mode .tile-label{font-size:10px;white-space:normal;overflow-wrap:anywhere}
+}
+@media (orientation:landscape) and (max-height:319px){
+ #modal-root .modal>.row:first-child .icon{min-width:30px;min-height:30px;width:30px;height:30px;padding:0}
+ .settings-modal .settings-rows{gap:2px 8px}
+ .settings-modal .setting{min-height:29px;padding:1px 4px}
+ .settings-modal .settings-rows>button{min-height:28px;padding:2px 5px;font-size:11px}
+ .settings-modal .footbar button{min-height:28px}
 }

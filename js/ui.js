@@ -165,6 +165,11 @@
             toggle('Music','music');range('Music volume','musicVolume');toggle('Sound effects','sound');range('Effects volume','soundVolume');
         }else if(section==='Play'){
             toggle('Crafting guide','guide');toggle('Left-handed workshop','left');toggle('Larger controls','large');toggle('Reduce motion','reduced');
+            if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+                const fullscreen=U.btn(document.fullscreenElement?'Exit fullscreen':'Fullscreen',()=>{
+                    try{Promise.resolve(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).then(()=>{if(body.isConnected)U.settings('Play');}).catch(()=>U.toast('Fullscreen is not available here. You can keep playing.'));}catch(e){U.toast('Fullscreen is not available here. You can keep playing.');}
+                });rows.append(fullscreen);
+            }
         }else{
             rows.append(U.btn('How to play',()=>U.help(true)),U.btn('Privacy',()=>U.modal('Privacy','This offline edition has no accounts, chat, advertisements, analytics or external connections. Game progress is stored locally in your browser and may be lost if browser data is cleared.',[U.btn('Back',()=>U.settings('About'))])),U.btn('Reset progress',()=>U.confirm('Reset your boutique?','This permanently clears your coins, purchases and saved bracelets on this browser.',()=>{if(!B.S.reset()){U.toast('Could not reset safely. Your progress is unchanged.',true);return;}B.deletedDesign=null;B.result=null;B.W.resetSession();B.A.settings();B.go('home');U.toast('A fresh boutique awaits!');},'Reset')));
             rows.append(U.el('p','muted studio-credit','Made by Oddberry Studios'));

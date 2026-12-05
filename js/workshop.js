@@ -394,7 +394,7 @@
             return {cols,rows,n:cols*rows};
         }
         const compact=innerHeight<=420,cols=compact||innerHeight<540?2:3;
-        const rows=compact?2:3;
+        const rows=innerHeight<300?1:compact?2:3;
         return {cols,rows,n:cols*rows};
     }
     function tray() {
